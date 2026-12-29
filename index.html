@@ -1,0 +1,1283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f7f4">
+<meta name="description" content="Virendra Khare — Full Stack Web Developer Portfolio">
+
+<title>Virendra Khare | Developer Portfolio</title>
+
+<style>
+:root {
+    --bg: #f7f7f4;
+    --white: #fff;
+    --text: #171717;
+    --muted: #777;
+    --border: #e9e9e4;
+    --green: #259b59;
+    --black: #171717;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.container {
+    width: min(1240px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.nav-inner {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #555;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.github {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    align-items: center;
+    gap: 80px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #e7f4eb;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    max-width: 800px;
+}
+
+.hero h1 span {
+    color: #85857e;
+}
+
+.hero-description {
+    max-width: 570px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.btn-dark {
+    background: var(--black);
+    color: white;
+    border-color: var(--black);
+}
+
+.btn-dark:hover {
+    background: #444;
+    transform: translateY(-3px);
+}
+
+.btn-light {
+    background: white;
+}
+
+.btn-light:hover {
+    border-color: #999;
+    transform: translateY(-3px);
+}
+
+.profile-wrapper {
+    position: relative;
+    text-align: center;
+}
+
+.profile-image {
+    width: 270px;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 8px solid white;
+    box-shadow: 0 15px 45px #00000010;
+    margin: auto;
+}
+
+.profile-caption {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-header {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: var(--green);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: 31px;
+    letter-spacing: -1.3px;
+    margin-top: 8px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* SKILLS */
+
+.skills-section {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fafaf8;
+    border: 1px solid var(--border);
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.skill:hover {
+    transform: translateY(-4px);
+    border-color: #b8b8ae;
+}
+
+.skill span {
+    font-size: 19px;
+}
+
+/* PROJECTS */
+
+.projects-section {
+    background: #f7f7f4;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #0000000c;
+}
+
+.project-image {
+    height: 225px;
+    overflow: hidden;
+    background: #e9e9e4;
+    position: relative;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+.project-type {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: white;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.project-content {
+    padding: 22px;
+}
+
+.project-content h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.project-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0;
+}
+
+.project-tags span {
+    background: #f3f3ef;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 10px;
+    color: #555;
+}
+
+.project-link {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 3px;
+}
+
+.project-link:hover {
+    color: var(--green);
+}
+
+/* ABOUT AND EXPERIENCE */
+
+.about-section {
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+}
+
+.about-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.stat strong {
+    font-size: 29px;
+    display: block;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.timeline {
+    margin-top: 25px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 30px 28px;
+    border-left: 1px solid #ddd;
+}
+
+.timeline-item:last-child {
+    border-left-color: transparent;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    left: -6px;
+    top: 6px;
+    background: var(--green);
+    border: 3px solid #e8f5eb;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    font-size: 14px;
+}
+
+.timeline-item p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #f1f1ed;
+}
+
+.contact-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.contact-box h2 {
+    font-size: clamp(27px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 13px;
+}
+
+.contact-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 180px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer p, .footer a {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr 260px;
+        gap: 35px;
+    }
+
+    .profile-image {
+        width: 220px;
+        height: 270px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+}
+
+@media(max-width: 650px) {
+    .container {
+        width: 90%;
+    }
+
+    .navbar {
+        height: 65px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 25px 5%;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+
+    .github {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0;
+        min-height: auto;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2.5px;
+    }
+
+    .profile-wrapper {
+        text-align: left;
+    }
+
+    .profile-image {
+        width: 180px;
+        height: 205px;
+        margin: 0;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .contact-box {
+        padding: 30px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-actions {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a class="logo" href="#home">
+            VIRENDRA<span>.</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <a class="github" href="https://github.com/"
+               target="_blank" rel="noopener noreferrer">◉ GitHub ↗</a>
+
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<main>
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="reveal">
+
+            <div class="eyebrow">
+                <span class="dot"></span>
+                AVAILABLE FOR OPPORTUNITIES
+            </div>
+
+            <h1>
+                Hey, I'm Virendra.<br>
+                I build <span>reliable</span> software.
+            </h1>
+
+            <p class="hero-description">
+                Full Stack Web Developer focused on building
+                secure backend systems, beautiful user interfaces,
+                scalable applications and meaningful digital products.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-dark">
+                    View Projects ↗
+                </a>
+
+                <a href="#contact" class="btn btn-light">
+                    Get in Touch
+                </a>
+            </div>
+
+        </div>
+
+        <div class="profile-wrapper reveal">
+
+            <!-- DEMO PROFILE IMAGE -->
+            <img
+                class="profile-image"
+                src="https://t4.ftcdn.net/jpg/03/57/43/35/360_F_357433506_fNwFzD0Xu7YLZW5vcf3lwM5Rgt47pVYK.jpg"
+                alt="Demo developer profile portrait"
+                fetchpriority="high"
+            >
+
+            <p class="profile-caption">
+                Full Stack Developer · India
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+    <div class="container reveal">
+
+        <div class="section-header">
+            <span class="section-label">MY EXPERTISE</span>
+            <h2 class="section-title">Technology Stack</h2>
+            <p class="section-description">
+                Technologies and tools used to build digital products.
+            </p>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section class="section projects-section" id="projects">
+    <div class="container">
+
+        <div class="section-header reveal">
+            <span class="section-label">SELECTED WORK</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-description">
+                A collection of demo projects and development concepts.
+            </p>
+        </div>
+
+        <div class="project-grid" id="projectGrid"></div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT AND EXPERIENCE -->
+<section class="section about-section" id="about">
+    <div class="container about-grid">
+
+        <div class="reveal">
+
+            <span class="section-label">WHO I AM</span>
+            <h2 class="section-title">About Me</h2>
+
+            <p class="about-description">
+                Hello! I'm Virendra Khare, a Full Stack Web Developer
+                passionate about creating useful digital experiences.
+
+                I enjoy working with PHP, MySQL, JavaScript and modern
+                frontend technologies. My interests include secure
+                applications, database architecture, web development
+                and digital product engineering.
+
+                <br><br>
+
+                My goal is to build software that is simple to use,
+                reliable and scalable.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <strong>08+</strong>
+                    <span>Technologies</span>
+                </div>
+
+                <div class="stat">
+                    <strong>06</strong>
+                    <span>Demo Projects</span>
+                </div>
+
+                <div class="stat">
+                    <strong>100%</strong>
+                    <span>Learning Mindset</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="reveal">
+
+            <span class="section-label">MY JOURNEY</span>
+            <h2 class="section-title">Experience & Focus</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>Full Stack Web Development</h3>
+                    <p>PHP, JavaScript, HTML & CSS</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Backend Development</h3>
+                    <p>PHP, MySQL, REST APIs</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Database Architecture</h3>
+                    <p>Relational databases and security</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Digital Product Development</h3>
+                    <p>Independent learning and projects</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <div>
+                <span class="section-label">LET'S CONNECT</span>
+
+                <h2>
+                    Let's build something<br>
+                    useful together.
+                </h2>
+
+                <p>
+                    Have an idea or project? Let's discuss it.
+                </p>
+            </div>
+
+            <div class="contact-actions">
+
+                <!-- Replace with your actual email -->
+                <a href="mailto:your-thetaniya@proton.me"
+                   class="btn btn-dark">
+                    ✉ Send an Email
+                </a>
+
+                <a href="https://github.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-light">
+                    ◉ Visit GitHub
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-inner">
+
+        <p>
+            © <span id="year"></span> Virendra Khare.
+            All rights reserved.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#blog">Blog</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+"use strict";
+
+/* =====================================
+   DEMO PORTFOLIO DATA
+===================================== */
+
+const skills = [
+    ["🌐", "HTML5"],
+    ["🎨", "CSS3"],
+    ["🟨", "JavaScript"],
+    ["🐘", "PHP"],
+    ["🗄️", "MySQL"],
+    ["⚙️", "REST API"],
+    ["🐙", "Git"],
+    ["◉", "GitHub"],
+    ["🔐", "Web Security"],
+    ["📱", "Responsive Design"]
+];
+
+const projects = [
+
+    {
+        title: "SecureVault",
+        category: "Backend Development",
+        description:
+            "A secure digital content management concept with protected access and download management.",
+        image:
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&auto=format&fit=crop&q=85",
+        tags: ["PHP", "MySQL", "Security"],
+        url: "#contact"
+    },
+
+    {
+        title: "Analytics Dashboard",
+        category: "Web Application",
+        description:
+            "A modern analytics dashboard concept with visual statistics, data cards and reports.",
+        image:
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop&q=85",
+        tags: ["JavaScript", "CSS", "API"],
+        url: "#contact"
+    },
+
+    {
+        title: "Zivobit",
+        category: "Digital Agency",
+        description:
+            "A digital solutions agency concept for web development and online business services.",
+        image:
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&auto=format&fit=crop&q=85",
+        tags: ["HTML", "CSS", "JavaScript"],
+        url: "#contact"
+    },
+
+    {
+        title: "E-Commerce Platform",
+        category: "E-Commerce",
+        description:
+            "An online digital product marketplace concept with product listings and shopping workflows.",
+        image:
+            "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&auto=format&fit=crop&q=85",
+        tags: ["PHP", "MySQL", "JavaScript"],
+        url: "#contact"
+    },
+
+    {
+        title: "Cloud Management",
+        category: "Infrastructure",
+        description:
+            "A clean cloud infrastructure interface concept for managing services and resources.",
+        image:
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&auto=format&fit=crop&q=85",
+        tags: ["API", "Backend", "Cloud"],
+        url: "#contact"
+    },
+
+    {
+        title: "Creative Portfolio",
+        category: "Web Design",
+        description:
+            "A minimalist portfolio design with responsive layouts and elegant interactions.",
+        image:
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&auto=format&fit=crop&q=85",
+        tags: ["HTML", "CSS", "UI/UX"],
+        url: "#contact"
+    }
+
+];
+
+
+/* =====================================
+   SAFE DOM ELEMENT CREATION
+===================================== */
+
+function element(tag, className, text) {
+
+    const el = document.createElement(tag);
+
+    if (className) {
+        el.className = className;
+    }
+
+    if (text !== undefined) {
+        el.textContent = text;
+    }
+
+    return el;
+}
+
+
+/* =====================================
+   RENDER SKILLS
+===================================== */
+
+function renderSkills() {
+
+    const grid = document.getElementById("skillsGrid");
+
+    const fragment = document.createDocumentFragment();
+
+    skills.forEach(([icon, name]) => {
+
+        const item = element("div", "skill");
+
+        item.append(
+            element("span", "", icon),
+            element("span", "", name)
+        );
+
+        fragment.appendChild(item);
+
+    });
+
+    grid.replaceChildren(fragment);
+}
+
+
+/* =====================================
+   VALIDATE EXTERNAL URL
+===================================== */
+
+function safeUrl(value) {
+
+    try {
+
+        const url = new URL(value, window.location.href);
+
+        if (
+            url.protocol === "https:" ||
+            (
+                url.protocol === "http:" &&
+                url.origin === window.location.origin
+            )
+        ) {
+            return url;
+        }
+
+    } catch (error) {
+        return null;
+    }
+
+    return null;
+}
+
+
+/* =====================================
+   RENDER PROJECTS
+===================================== */
+
+function renderProjects() {
+
+    const grid = document.getElementById("projectGrid");
+
+    const fragment = document.createDocumentFragment();
+
+    projects.forEach(project => {
+
+        const card = element("article", "project-card");
+
+        const imageBox = element("div", "project-image");
+
+        const image = document.createElement("img");
+
+        const imageUrl = safeUrl(project.image);
+
+        if (imageUrl) {
+            image.src = imageUrl.href;
+            image.alt = project.title + " project preview";
+            image.loading = "lazy";
+            image.referrerPolicy = "no-referrer";
+        }
+
+        imageBox.appendChild(image);
+
+        const type = element(
+            "span",
+            "project-type",
+            project.category
+        );
+
+        imageBox.appendChild(type);
+
+        const content = element("div", "project-content");
+
+        content.appendChild(
+            element("h3", "", project.title)
+        );
+
+        content.appendChild(
+            element("p", "", project.description)
+        );
+
+        const tags = element("div", "project-tags");
+
+        project.tags.forEach(tag => {
+            tags.appendChild(element("span", "", tag));
+        });
+
+        content.appendChild(tags);
+
+        const link = element(
+            "a",
+            "project-link",
+            "View Project ↗"
+        );
+
+        const target = safeUrl(project.url);
+
+        link.href = target ? target.href : "#contact";
+
+        if (target && target.origin !== location.origin) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+
+        content.appendChild(link);
+
+        card.append(imageBox, content);
+
+        fragment.appendChild(card);
+
+    });
+
+    grid.replaceChildren(fragment);
+}
+
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+
+    const open = navLinks.classList.toggle("open");
+
+    menuBtn.setAttribute("aria-expanded", String(open));
+
+    menuBtn.textContent = open ? "×" : "☰";
+
+});
+
+navLinks.addEventListener("click", event => {
+
+    if (event.target.closest("a")) {
+
+        navLinks.classList.remove("open");
+
+        menuBtn.textContent = "☰";
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+
+/* =====================================
+   SCROLL ANIMATION
+===================================== */
+
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries, obs) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                obs.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.1
+    });
+
+    revealItems.forEach(item => observer.observe(item));
+
+} else {
+
+    revealItems.forEach(item => item.classList.add("visible"));
+
+}
+
+
+/* =====================================
+   FOOTER YEAR
+===================================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* =====================================
+   INITIALIZE WEBSITE
+===================================== */
+
+renderSkills();
+renderProjects();
+
+</script>
+
+</body>
+</html>
