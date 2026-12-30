@@ -31,57 +31,24 @@ const projects = [
     },
 
     {
-        title: "Analytics Dashboard",
-        category: "Web Application",
+        title: "CLEANYA",
+        category: "Business Website",
         description:
-            "A modern analytics dashboard concept with visual statistics, data cards and reports.",
+            "A modern cleaning products brand website showcasing everyday cleaning essentials, product collections, brand identity and customer enquiries for homes, businesses and workplaces.",
         image:
-            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop&q=85",
-        tags: ["JavaScript", "CSS", "API"],
-        url: "#contact"
+            "https://ik.imagekit.io/th8xabiur/Thumbnails/Capture.PNG",
+        tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "Branding"],
+        url: "https://zivobit.github.io/CLEANYA/"
     },
 
     {
-        title: "Zivobit",
+        title: "Murn_Help",
         category: "Digital Agency",
         description:
             "A digital solutions agency concept for web development and online business services.",
         image:
             "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&auto=format&fit=crop&q=85",
         tags: ["HTML", "CSS", "JavaScript"],
-        url: "#contact"
-    },
-
-    {
-        title: "E-Commerce Platform",
-        category: "E-Commerce",
-        description:
-            "An online digital product marketplace concept with product listings and shopping workflows.",
-        image:
-            "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&auto=format&fit=crop&q=85",
-        tags: ["PHP", "MySQL", "JavaScript"],
-        url: "#contact"
-    },
-
-    {
-        title: "Cloud Management",
-        category: "Infrastructure",
-        description:
-            "A clean cloud infrastructure interface concept for managing services and resources.",
-        image:
-            "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&auto=format&fit=crop&q=85",
-        tags: ["API", "Backend", "Cloud"],
-        url: "#contact"
-    },
-
-    {
-        title: "Creative Portfolio",
-        category: "Web Design",
-        description:
-            "A minimalist portfolio design with responsive layouts and elegant interactions.",
-        image:
-            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&auto=format&fit=crop&q=85",
-        tags: ["HTML", "CSS", "UI/UX"],
         url: "#contact"
     }
 
