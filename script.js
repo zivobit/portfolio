@@ -47,7 +47,7 @@ const projects = [
         description:
             "A digital solutions agency concept for web development and online business services.",
         image:
-            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&auto=format&fit=crop&q=85",
+            "https://ik.imagekit.io/th8xabiur/Thumbnails/MurnHelp.png",
         tags: ["HTML", "CSS", "JavaScript"],
         url: "#contact"
     }
